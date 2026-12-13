@@ -25,8 +25,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/engine"
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/engine"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 // ProtocolVersion is bumped on incompatible protocol changes.

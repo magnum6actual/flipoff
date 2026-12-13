@@ -1,6 +1,6 @@
 import Foundation
 
-// Wire format shared with the flipoffd server (see server/internal/hub).
+// Wire format shared with the flipboardd server (see server/internal/hub).
 // The server does all layout and randomness; the TV only replays events.
 
 /// The scripted animation of one tile. Frame `k` of `s`/`k` is shown from

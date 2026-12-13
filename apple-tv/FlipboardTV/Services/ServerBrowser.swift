@@ -2,7 +2,7 @@ import Foundation
 import Network
 import Observation
 
-/// Finds FlipOff servers on the local network via Bonjour (`_flipoff._tcp`),
+/// Finds Flipboard servers on the local network via Bonjour (`_flipboard._tcp`),
 /// the way the Plex app finds Plex Media Servers.
 @MainActor
 @Observable
@@ -13,7 +13,7 @@ final class ServerBrowser {
         let endpoint: NWEndpoint
     }
 
-    static let serviceType = "_flipoff._tcp"
+    static let serviceType = "_flipboard._tcp"
 
     private(set) var servers: [Found] = []
     @ObservationIgnored var onChange: (() -> Void)?

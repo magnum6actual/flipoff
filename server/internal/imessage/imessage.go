@@ -4,7 +4,7 @@
 //
 // macOS requirements: Messages signed in to iMessage on the Mac mini, the
 // user logged in (so Messages keeps receiving), and Full Disk Access for
-// the flipoffd binary (chat.db is protected by macOS privacy controls).
+// the flipboardd binary (chat.db is protected by macOS privacy controls).
 package imessage
 
 import (
@@ -22,7 +22,7 @@ import (
 
 	_ "modernc.org/sqlite" // pure Go SQLite, no cgo
 
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 // Message is an accepted incoming text.
@@ -113,7 +113,7 @@ func explain(err error) string {
 	msg := err.Error()
 	if strings.Contains(msg, "authorization denied") || strings.Contains(msg, "unable to open") ||
 		strings.Contains(msg, "operation not permitted") || errors.Is(err, os.ErrPermission) {
-		return "Can't read the Messages database. Give flipoffd Full Disk Access in System Settings › Privacy & Security, then restart it. (" + msg + ")"
+		return "Can't read the Messages database. Give flipboardd Full Disk Access in System Settings › Privacy & Security, then restart it. (" + msg + ")"
 	}
 	return msg
 }

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 // Quote is one stock's latest price.

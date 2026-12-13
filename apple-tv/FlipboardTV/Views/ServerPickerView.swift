@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Lists FlipOff servers found on the network, Plex-style, with a manual
+/// Lists Flipboard servers found on the network, Plex-style, with a manual
 /// address fallback for networks where Bonjour is blocked.
 struct ServerPickerView: View {
     @Environment(AppModel.self) private var model
@@ -15,7 +15,7 @@ struct ServerPickerView: View {
                     if model.browser.servers.isEmpty {
                         HStack(spacing: 20) {
                             ProgressView()
-                            Text("Searching… Make sure flipoffd is running on your Mac and this Apple TV is on the same network.")
+                            Text("Searching… Make sure flipboardd is running on your Mac and this Apple TV is on the same network.")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -54,7 +54,7 @@ struct ServerPickerView: View {
                     Text("Name of this TV (shown in the admin page)")
                 }
             }
-            .navigationTitle("Choose a FlipOff Server")
+            .navigationTitle("Choose a Flipboard Server")
         }
         .onAppear {
             address = model.manualAddress ?? ""

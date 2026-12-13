@@ -1,23 +1,23 @@
-# Optional: regenerate FlipOff.xcodeproj with XcodeGen (brew install xcodegen; xcodegen).
+# Optional: regenerate Flipboard.xcodeproj with XcodeGen (brew install xcodegen; xcodegen).
 # The checked-in project already works with Xcode 16 or newer.
-name: FlipOff
+name: Flipboard
 options:
   bundleIdPrefix: io.cardboardbox
   deploymentTarget:
     tvOS: "17.0"
 targets:
-  FlipOff:
+  Flipboard:
     type: application
     platform: tvOS
     sources:
-      - path: FlipOffTV
+      - path: FlipboardTV
         excludes: ["Core/README.md"]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.cardboardbox.flipoff
+        PRODUCT_BUNDLE_IDENTIFIER: io.cardboardbox.flipboard
         INFOPLIST_FILE: Config/Info.plist
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: FlipOff
+        INFOPLIST_KEY_CFBundleDisplayName: Flipboard
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"

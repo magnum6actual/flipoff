@@ -13,7 +13,7 @@ struct InfoPanel: View {
             Color.black.opacity(0.55).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 28) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("FlipOff.").font(.system(size: 44, weight: .heavy))
+                    Text("Flipboard.").font(.system(size: 44, weight: .heavy))
                     Spacer()
                     Text(connectionText)
                         .font(.system(size: 24))

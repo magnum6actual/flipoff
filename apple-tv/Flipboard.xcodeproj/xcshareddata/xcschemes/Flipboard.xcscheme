@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "F1F000000000000000000008"
-               BuildableName = "FlipOff.app"
-               BlueprintName = "FlipOff"
-               ReferencedContainer = "container:FlipOff.xcodeproj">
+               BuildableName = "Flipboard.app"
+               BlueprintName = "Flipboard"
+               ReferencedContainer = "container:Flipboard.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -43,9 +43,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F1F000000000000000000008"
-            BuildableName = "FlipOff.app"
-            BlueprintName = "FlipOff"
-            ReferencedContainer = "container:FlipOff.xcodeproj">
+            BuildableName = "Flipboard.app"
+            BlueprintName = "Flipboard"
+            ReferencedContainer = "container:Flipboard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -60,9 +60,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "F1F000000000000000000008"
-            BuildableName = "FlipOff.app"
-            BlueprintName = "FlipOff"
-            ReferencedContainer = "container:FlipOff.xcodeproj">
+            BuildableName = "Flipboard.app"
+            BlueprintName = "Flipboard"
+            ReferencedContainer = "container:Flipboard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The WebSocket link to a flipoffd server: reconnects with backoff, keeps
+/// The WebSocket link to a flipboardd server: reconnects with backoff, keeps
 /// the clock in sync, and detects dead connections.
 @MainActor
 final class BoardConnection {

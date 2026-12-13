@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 type recorder struct {

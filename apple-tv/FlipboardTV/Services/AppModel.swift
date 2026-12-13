@@ -13,7 +13,7 @@ final class AppModel {
         case manual(String)
     }
 
-    var show = PreparedShow(localBoard(["FLIPOFF.", "", "LOOKING FOR", "A SERVER..."]))
+    var show = PreparedShow(localBoard(["FLIPBOARD.", "", "LOOKING FOR", "A SERVER..."]))
     var status = PlaybackStatus.unknown
     var serverName: String?
     var isConnected = false

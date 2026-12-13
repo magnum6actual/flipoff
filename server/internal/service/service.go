@@ -1,4 +1,4 @@
-// Package service installs flipoffd to start automatically: a launchd job on
+// Package service installs flipboardd to start automatically: a launchd job on
 // macOS (a LaunchDaemon that starts at boot, before anyone logs in, like
 // Plex's "start at boot" option) or a systemd unit on Linux.
 package service
@@ -17,11 +17,11 @@ import (
 )
 
 // Label is the launchd label / systemd unit name.
-const Label = "io.cardboardbox.flipoffd"
+const Label = "io.cardboardbox.flipboardd"
 
 // Options describe the installed service.
 type Options struct {
-	Binary  string   // absolute path of the flipoffd binary
+	Binary  string   // absolute path of the flipboardd binary
 	Args    []string // arguments after "serve"
 	User    string   // account to run as
 	Home    string   // that account's home directory
@@ -48,7 +48,7 @@ func Defaults() (Options, error) {
 	}
 	o := Options{Binary: bin, User: u.Username, Home: u.HomeDir}
 	if runtime.GOOS == "darwin" {
-		o.LogDir = filepath.Join(u.HomeDir, "Library", "Logs", "FlipOff")
+		o.LogDir = filepath.Join(u.HomeDir, "Library", "Logs", "Flipboard")
 	}
 	return o, nil
 }
@@ -85,15 +85,15 @@ var plistTmpl = template.Must(template.New("plist").Funcs(template.FuncMap{"x": 
   <key>ProcessType</key>
   <string>Background</string>
   <key>StandardOutPath</key>
-  <string>{{x .LogDir}}/flipoffd.log</string>
+  <string>{{x .LogDir}}/flipboardd.log</string>
   <key>StandardErrorPath</key>
-  <string>{{x .LogDir}}/flipoffd.log</string>
+  <string>{{x .LogDir}}/flipboardd.log</string>
 </dict>
 </plist>
 `))
 
 var unitTmpl = template.Must(template.New("unit").Parse(`[Unit]
-Description=FlipOff split-flap server
+Description=Flipboard split-flap server
 After=network-online.target
 Wants=network-online.target
 
@@ -151,7 +151,7 @@ func Path(o Options) string {
 	case runtime.GOOS == "darwin":
 		return "/Library/LaunchDaemons/" + Label + ".plist"
 	default:
-		return "/etc/systemd/system/flipoffd.service"
+		return "/etc/systemd/system/flipboardd.service"
 	}
 }
 
@@ -187,7 +187,7 @@ func Install(o Options) error {
 	if err := run("systemctl", "daemon-reload"); err != nil {
 		return err
 	}
-	return run("systemctl", "enable", "--now", "flipoffd.service")
+	return run("systemctl", "enable", "--now", "flipboardd.service")
 }
 
 // Uninstall stops the service and removes its file.
@@ -199,7 +199,7 @@ func Uninstall(o Options) error {
 	if runtime.GOOS == "darwin" {
 		_ = run("launchctl", "bootout", domain(o)+"/"+Label)
 	} else {
-		_ = run("systemctl", "disable", "--now", "flipoffd.service")
+		_ = run("systemctl", "disable", "--now", "flipboardd.service")
 	}
 	return os.Remove(path)
 }

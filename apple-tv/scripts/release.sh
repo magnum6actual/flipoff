@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Archive, sign and upload FlipOff for tvOS to App Store Connect.
+# Archive, sign and upload Flipboard for tvOS to App Store Connect.
 #
 #   scripts/release.sh upload   # archive + upload to App Store Connect (TestFlight)
 #   scripts/release.sh export   # archive + write a signed .ipa to build/export (no upload)
@@ -37,21 +37,21 @@ fi
 SETTINGS=(DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD_NUMBER")
 [[ -n "${VERSION:-}" ]] && SETTINGS+=(MARKETING_VERSION="$VERSION")
 
-rm -rf build/FlipOff.xcarchive build/export
+rm -rf build/Flipboard.xcarchive build/export
 mkdir -p build
 
-echo "==> Archiving FlipOff ${VERSION:-(project version)} build $BUILD_NUMBER"
+echo "==> Archiving Flipboard ${VERSION:-(project version)} build $BUILD_NUMBER"
 xcodebuild archive \
-  -project FlipOff.xcodeproj -scheme FlipOff -configuration Release \
+  -project Flipboard.xcodeproj -scheme Flipboard -configuration Release \
   -destination 'generic/platform=tvOS' \
-  -archivePath build/FlipOff.xcarchive \
+  -archivePath build/Flipboard.xcarchive \
   "${AUTH[@]}" "${SETTINGS[@]}"
 
 sed -e "s/__TEAM_ID__/$APPLE_TEAM_ID/" -e "s/__DESTINATION__/$DESTINATION/" ExportOptions.plist > build/ExportOptions.plist
 
 echo "==> Exporting ($DESTINATION)"
 xcodebuild -exportArchive \
-  -archivePath build/FlipOff.xcarchive \
+  -archivePath build/Flipboard.xcarchive \
   -exportOptionsPlist build/ExportOptions.plist \
   -exportPath build/export \
   "${AUTH[@]}"

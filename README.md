@@ -1,14 +1,14 @@
-# FlipOff.
+# Flipboard.
 
 **Turn any TV into a retro split-flap display.** The classic flip-board look, without the $3,500 hardware. And it's free.
 
-![FlipOff Screenshot](screenshot.png)
+![Flipboard Screenshot](screenshot.png)
 
 ## New: Apple TV app + home server
 
-Run FlipOff on every TV in the house, all in sync, managed from one web page:
+Run Flipboard on every TV in the house, all in sync, managed from one web page:
 
-- **[`server/`](server)**: `flipoffd`, a small Go server for your Mac mini, in
+- **[`server/`](server)**: `flipboardd`, a small Go server for your Mac mini, in
   the spirit of Plex Media Server. It holds the message playlist, keeps every
   board flipping in lockstep, announces itself on your network over Bonjour,
   starts at boot, and has a web admin page (`http://<mac>.local:3547/`).
@@ -20,7 +20,7 @@ Run FlipOff on every TV in the house, all in sync, managed from one web page:
 
 ```bash
 cd server && make install      # on the Mac mini: build, install, start at boot
-open apple-tv/FlipOff.xcodeproj # build and run on your Apple TV
+open apple-tv/Flipboard.xcodeproj # build and run on your Apple TV
 ```
 
 Any browser can join as a synced display at `http://<mac>.local:3547/display`.
@@ -28,7 +28,7 @@ See [server/README.md](server/README.md) and [apple-tv/README.md](apple-tv/READM
 
 ## What is this?
 
-FlipOff is a free, open-source web app that emulates a classic mechanical split-flap (flip-board) airport terminal display — the kind you'd see at train stations and airports. It runs full-screen in any browser, turning a TV or large monitor into a beautiful retro display.
+Flipboard is a free, open-source web app that emulates a classic mechanical split-flap (flip-board) airport terminal display — the kind you'd see at train stations and airports. It runs full-screen in any browser, turning a TV or large monitor into a beautiful retro display.
 
 No accounts. No subscriptions. No $199 fee. Just open `index.html` and go.
 
@@ -76,7 +76,7 @@ The sound is a single recorded audio clip of a real split-flap transition, playe
 ## File Structure
 
 ```
-flipoff/
+flipboard/
   index.html           — Single-page app
   css/
     reset.css          — CSS reset
@@ -106,3 +106,5 @@ Edit `js/constants.js` to change:
 ## License
 
 MIT — do whatever you want with it.
+
+Flipboard started as a fork of [FlipOff](https://github.com/magnum6actual/flipoff), the open-source split-flap web app (MIT).

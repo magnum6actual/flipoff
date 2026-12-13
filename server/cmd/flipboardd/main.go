@@ -1,10 +1,10 @@
-// Command flipoffd is the FlipOff server: it keeps the message playlist,
-// drives every FlipOff display on the network in sync, announces itself over
+// Command flipboardd is the Flipboard server: it keeps the message playlist,
+// drives every Flipboard display on the network in sync, announces itself over
 // Bonjour, and serves a web admin page.
 //
-//	flipoffd serve [--port 3547] [--data DIR] [--password PW]
-//	sudo flipoffd install [--user] [serve flags]   start automatically at boot
-//	sudo flipoffd uninstall [--user]
+//	flipboardd serve [--port 3547] [--data DIR] [--password PW]
+//	sudo flipboardd install [--user] [serve flags]   start automatically at boot
+//	sudo flipboardd uninstall [--user]
 package main
 
 import (
@@ -25,16 +25,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/artist"
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
-	"github.com/cardboardbox-io/flipoff/server/internal/engine"
-	"github.com/cardboardbox-io/flipoff/server/internal/feeds"
-	"github.com/cardboardbox-io/flipoff/server/internal/hub"
-	"github.com/cardboardbox-io/flipoff/server/internal/imessage"
-	"github.com/cardboardbox-io/flipoff/server/internal/mdns"
-	"github.com/cardboardbox-io/flipoff/server/internal/service"
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
-	"github.com/cardboardbox-io/flipoff/server/internal/web"
+	"github.com/cardboardbox-io/flipboard/server/internal/artist"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/engine"
+	"github.com/cardboardbox-io/flipboard/server/internal/feeds"
+	"github.com/cardboardbox-io/flipboard/server/internal/hub"
+	"github.com/cardboardbox-io/flipboard/server/internal/imessage"
+	"github.com/cardboardbox-io/flipboard/server/internal/mdns"
+	"github.com/cardboardbox-io/flipboard/server/internal/service"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/web"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
@@ -67,25 +67,25 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "flipoffd:", err)
+		fmt.Fprintln(os.Stderr, "flipboardd:", err)
 		os.Exit(1)
 	}
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `FlipOff server
+	fmt.Fprint(os.Stderr, `Flipboard server
 
 Usage:
-  flipoffd serve [flags]              run the server (default command)
-  sudo flipoffd install [flags]       start automatically at boot (launchd / systemd)
-  flipoffd install --user [flags]     macOS: start at login instead, no sudo needed
-  sudo flipoffd uninstall [--user]    remove the boot service
-  flipoffd version
+  flipboardd serve [flags]              run the server (default command)
+  sudo flipboardd install [flags]       start automatically at boot (launchd / systemd)
+  flipboardd install --user [flags]     macOS: start at login instead, no sudo needed
+  sudo flipboardd uninstall [--user]    remove the boot service
+  flipboardd version
 
 Serve flags (also accepted by install):
   --port N          HTTP port (default 3547)
-  --data DIR        data directory (default: ~/Library/Application Support/FlipOff on macOS)
-  --password PW     protect the admin page and API (or set FLIPOFF_PASSWORD)
+  --data DIR        data directory (default: ~/Library/Application Support/Flipboard on macOS)
+  --password PW     protect the admin page and API (or set FLIPBOARD_PASSWORD)
   --no-bonjour      don't announce the server on the local network
   --imessage-db F   Messages database to watch (default ~/Library/Messages/chat.db)
 `)
@@ -103,7 +103,7 @@ func parseServe(fs *flag.FlagSet, args []string) (*serveFlags, error) {
 	f := &serveFlags{}
 	fs.IntVar(&f.port, "port", DefaultPort, "HTTP port")
 	fs.StringVar(&f.data, "data", "", "data directory")
-	fs.StringVar(&f.password, "password", os.Getenv("FLIPOFF_PASSWORD"), "admin password")
+	fs.StringVar(&f.password, "password", os.Getenv("FLIPBOARD_PASSWORD"), "admin password")
 	fs.BoolVar(&f.noBonjour, "no-bonjour", false, "disable Bonjour")
 	fs.StringVar(&f.chatDB, "imessage-db", "", "Messages database (default ~/Library/Messages/chat.db)")
 	if err := fs.Parse(args); err != nil {
@@ -118,12 +118,12 @@ func parseServe(fs *flag.FlagSet, args []string) (*serveFlags, error) {
 func defaultDataDir() string {
 	home, _ := os.UserHomeDir()
 	if runtime.GOOS == "darwin" {
-		return filepath.Join(home, "Library", "Application Support", "FlipOff")
+		return filepath.Join(home, "Library", "Application Support", "Flipboard")
 	}
 	if x := os.Getenv("XDG_CONFIG_HOME"); x != "" {
-		return filepath.Join(x, "flipoff")
+		return filepath.Join(x, "flipboard")
 	}
-	return filepath.Join(home, ".config", "flipoff")
+	return filepath.Join(home, ".config", "flipboard")
 }
 
 func serve(args []string) error {
@@ -148,7 +148,7 @@ func serve(args []string) error {
 	}
 	h := hub.New(info)
 	adminURL := fmt.Sprintf("%s:%d", primaryIP(), f.port)
-	eng := engine.New(st, h.Broadcast, "FLIPOFF\n\nADD MESSAGES AT\n"+adminURL)
+	eng := engine.New(st, h.Broadcast, "FLIPBOARD\n\nADD MESSAGES AT\n"+adminURL)
 	h.Engine = eng
 
 	// Bonjour: restart the advertisement whenever the server is renamed.
@@ -246,7 +246,7 @@ func serve(args []string) error {
 	eng.Start()
 	defer eng.Stop()
 
-	log.Printf("FlipOff server %s: admin page at http://%s/ (data in %s)", version, adminURL, f.data)
+	log.Printf("Flipboard server %s: admin page at http://%s/ (data in %s)", version, adminURL, f.data)
 	errc := make(chan error, 1)
 	go func() { errc <- httpSrv.Serve(ln) }()
 	select {
@@ -294,9 +294,9 @@ func serviceOptions(args []string, name string) (service.Options, error) {
 	if !dataSet {
 		// under sudo the default data dir must be the target user's, not root's
 		if runtime.GOOS == "darwin" {
-			f.data = filepath.Join(o.Home, "Library", "Application Support", "FlipOff")
+			f.data = filepath.Join(o.Home, "Library", "Application Support", "Flipboard")
 		} else {
-			f.data = filepath.Join(o.Home, ".config", "flipoff")
+			f.data = filepath.Join(o.Home, ".config", "flipboard")
 		}
 	}
 	o.Args = []string{"--data", f.data}
@@ -323,7 +323,7 @@ func install(args []string) error {
 	if err := service.Install(o); err != nil {
 		return err
 	}
-	fmt.Printf("Installed %s\nFlipOff will now start automatically (running as %s).\nAdmin page: http://%s:%d/\n", service.Path(o), o.User, primaryIP(), portOf(o.Args))
+	fmt.Printf("Installed %s\nFlipboard will now start automatically (running as %s).\nAdmin page: http://%s:%d/\n", service.Path(o), o.User, primaryIP(), portOf(o.Args))
 	return nil
 }
 
@@ -335,7 +335,7 @@ func uninstall(args []string) error {
 	if err := service.Uninstall(o); err != nil {
 		return err
 	}
-	fmt.Println("FlipOff will no longer start automatically.")
+	fmt.Println("Flipboard will no longer start automatically.")
 	return nil
 }
 

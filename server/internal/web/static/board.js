@@ -1,4 +1,4 @@
-// FlipOff board renderer for browsers. It is a pure function of the last
+// Flipboard board renderer for browsers. It is a pure function of the last
 // "show" event from the server and the synchronized server clock, exactly
 // like the Apple TV app, so every screen shows the same frame at the same time.
 
@@ -152,8 +152,8 @@ export class FlipConnection {
     this.handlers = { onShow, onStatus, onWelcome, onConnection };
     this.samples = [];
     this.offset = 0;
-    this.id = sessionStorage.getItem('flipoff.clientId') || crypto.randomUUID?.() || String(Math.random()).slice(2);
-    sessionStorage.setItem('flipoff.clientId', this.id);
+    this.id = sessionStorage.getItem('flipboard.clientId') || crypto.randomUUID?.() || String(Math.random()).slice(2);
+    sessionStorage.setItem('flipboard.clientId', this.id);
     this._connect(500);
   }
 

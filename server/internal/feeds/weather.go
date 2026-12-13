@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 // Place is a resolved location.
@@ -289,7 +289,7 @@ func (s *Service) getJSON(ctx context.Context, u string, hdr http.Header, v any)
 	for k, vs := range hdr {
 		req.Header[k] = vs
 	}
-	req.Header.Set("User-Agent", "flipoffd")
+	req.Header.Set("User-Agent", "flipboardd")
 	res, err := s.client().Do(req)
 	if err != nil {
 		return errors.New(strings.ReplaceAll(err.Error(), u, redact(u)))

@@ -1,8 +1,8 @@
 import XCTest
-@testable import FlipOffCore
+@testable import FlipboardCore
 
 final class CoreTests: XCTestCase {
-    // A real "show" event as produced by flipoffd.
+    // A real "show" event as produced by flipboardd.
     let json = """
     {"type":"show","seq":3,"showAt":1000,"cols":3,"rows":1,"from":["AB "],"to":["AX "],
      "tiles":[{"i":1,"d":25,"s":"QRS","k":"012"}],"duration":710,"tick":70,"settle":450,

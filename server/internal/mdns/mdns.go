@@ -1,4 +1,4 @@
-// Package mdns announces the FlipOff server on the local network with
+// Package mdns announces the Flipboard server on the local network with
 // DNS-SD over multicast DNS (Bonjour), so Apple TVs find it automatically,
 // the same way Plex servers show up.
 //
@@ -18,12 +18,12 @@ import (
 	"time"
 )
 
-// ServiceType is the DNS-SD service type of FlipOff servers.
-const ServiceType = "_flipoff._tcp"
+// ServiceType is the DNS-SD service type of Flipboard servers.
+const ServiceType = "_flipboard._tcp"
 
 // Service describes what to advertise.
 type Service struct {
-	Instance string   // human-readable name, e.g. "FlipOff on Mac mini"
+	Instance string   // human-readable name, e.g. "Flipboard on Mac mini"
 	Port     int      // TCP port of the HTTP/WebSocket server
 	TXT      []string // key=value pairs
 	HostID   string   // stable id used for the built-in responder's host name
@@ -50,7 +50,7 @@ func Advertise(ctx context.Context, svc Service) error {
 func sanitizeInstance(s string) string {
 	s = strings.ReplaceAll(strings.TrimSpace(s), ".", "-")
 	if s == "" {
-		s = "FlipOff"
+		s = "Flipboard"
 	}
 	if len(s) > 63 {
 		s = s[:63]

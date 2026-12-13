@@ -1,13 +1,13 @@
-# FlipOff for Apple TV
+# Flipboard for Apple TV
 
 A SwiftUI tvOS app that turns an Apple TV into a split-flap board, driven by
-the [`flipoffd`](../server) server on your Mac. Every TV in the house shows the
+the [`flipboardd`](../server) server on your Mac. Every TV in the house shows the
 same message and flips the same tiles at the same moment.
 
 ## Build and install
 
-1. Open `FlipOff.xcodeproj` in Xcode 16 or newer.
-2. Select the **FlipOff** target › *Signing & Capabilities* and pick your team.
+1. Open `Flipboard.xcodeproj` in Xcode 16 or newer.
+2. Select the **Flipboard** target › *Signing & Capabilities* and pick your team.
    A free Apple ID works for your own devices.
 3. Pair your Apple TV (Xcode › Window › Devices and Simulators; on the TV:
    Settings › Remotes and Devices › Remote App and Devices), select it as the
@@ -41,7 +41,7 @@ On a Mac where Xcode is signed in to your Apple ID, no API key is needed.
 1. **Apple Developer Program membership** (US$99/year) at developer.apple.com.
    Your **Team ID** is under *Membership details*.
 2. **App ID.** In Certificates, Identifiers & Profiles, register the bundle ID
-   `io.cardboardbox.flipoff`, or change `PRODUCT_BUNDLE_IDENTIFIER` in the project
+   `io.cardboardbox.flipboard`, or change `PRODUCT_BUNDLE_IDENTIFIER` in the project
    to one you own. No special capabilities are needed.
 3. **App record.** In App Store Connect › Apps › **+** › New App: platform
    **tvOS**, the bundle ID above, a name, and an SKU. The API can't create this.
@@ -55,13 +55,13 @@ On a Mac where Xcode is signed in to your Apple ID, no API key is needed.
    full text of the `.p8` file).
 6. **Store listing**, filled in on App Store Connect before your first review:
    screenshots (1920×1080 or 3840×2160 Apple TV), description, privacy policy URL,
-   age rating, and the App Privacy questionnaire (FlipOff collects no data;
+   age rating, and the App Privacy questionnaire (Flipboard collects no data;
    `PrivacyInfo.xcprivacy` declares the one API it uses).
 
 Export compliance is pre-answered: `ITSAppUsesNonExemptEncryption = NO`, since the
 app only talks to your server on your local network.
 
-**App Review note:** the app does nothing useful without a FlipOff server, and
+**App Review note:** the app does nothing useful without a Flipboard server, and
 reviewers won't have one. In *App Review Information*, explain that it's a
 companion to a self-hosted server. Expect pushback under guideline 2.1 unless
 the reviewers can see it working: a demo video link in the notes helps, and a
@@ -70,7 +70,7 @@ problem entirely.
 
 ## First launch
 
-The app searches the network for FlipOff servers over Bonjour, the way the Plex
+The app searches the network for Flipboard servers over Bonjour, the way the Plex
 app finds Plex servers. Allow local network access when tvOS asks.
 
 - One server found: it connects automatically.
@@ -91,7 +91,7 @@ admin page.
 | Click (center) | Info panel: server, message *n / m*, controls, **Change Server…** |
 | Back / Menu | Close the panel, or leave the app |
 
-The screen saver is turned off while FlipOff is open. If the server goes away,
+The screen saver is turned off while Flipboard is open. If the server goes away,
 the board keeps its last message, shows a small *Reconnecting* badge, and
 picks up again on its own. If the Mac gets a new IP address, the app finds it
 again by its server ID.
@@ -103,8 +103,8 @@ randomness, and the TV replays a scripted animation against a synchronized
 clock (see [server/README.md](../server/README.md#how-sync-works)).
 
 ```
-FlipOffTV/
-  FlipOffApp.swift            app entry point
+FlipboardTV/
+  FlipboardApp.swift            app entry point
   Core/                       Foundation-only: wire protocol, clock sync, tile timeline
   Services/AppModel.swift     state, server choice, remote actions
   Services/ServerBrowser.swift Bonjour discovery (NWBrowser) and resolution

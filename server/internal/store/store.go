@@ -1,4 +1,4 @@
-// Package store persists FlipOff settings and the message playlist as a JSON
+// Package store persists Flipboard settings and the message playlist as a JSON
 // file in the server's data directory.
 package store
 
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
 )
 
 // Settings are the board-wide options editable from the admin page.
@@ -79,7 +79,7 @@ type Data struct {
 // DefaultSettings mirror the original web app.
 func DefaultSettings() Settings {
 	return Settings{
-		Name:           "FlipOff",
+		Name:           "Flipboard",
 		Cols:           22,
 		Rows:           5,
 		DefaultHold:    6,
@@ -121,7 +121,7 @@ var colorRE = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
 func (s *Settings) Validate() error {
 	s.Name = strings.TrimSpace(s.Name)
 	if s.Name == "" {
-		s.Name = "FlipOff"
+		s.Name = "Flipboard"
 	}
 	if len(s.Name) > 63 {
 		return errors.New("name must be at most 63 characters")
@@ -287,18 +287,18 @@ type Store struct {
 	data Data
 }
 
-// Open loads (or creates) the store at dir/flipoff.json.
+// Open loads (or creates) the store at dir/flipboard.json.
 func Open(dir string) (*Store, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
-	s := &Store{path: filepath.Join(dir, "flipoff.json")}
+	s := &Store{path: filepath.Join(dir, "flipboard.json")}
 	raw, err := os.ReadFile(s.path)
 	switch {
 	case errors.Is(err, os.ErrNotExist):
 		s.data = Data{ServerID: NewID(), Settings: DefaultSettings(), Messages: defaultMessages()}
 		if host, err := os.Hostname(); err == nil && host != "" {
-			s.data.Settings.Name = "FlipOff on " + strings.TrimSuffix(strings.Split(host, ".")[0], ".local")
+			s.data.Settings.Name = "Flipboard on " + strings.TrimSuffix(strings.Split(host, ".")[0], ".local")
 		}
 		return s, s.save()
 	case err != nil:
