@@ -54,7 +54,7 @@ struct ServerPickerView: View {
                     Text("Name of this TV (shown in the admin page)")
                 }
             }
-            .navigationTitle("Choose a Flipboard Server")
+            .navigationTitle("Choose a Clatterbox Server")
         }
         .onAppear {
             address = model.manualAddress ?? ""
