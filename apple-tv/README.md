@@ -44,7 +44,8 @@ On a Mac where Xcode is signed in to your Apple ID, no API key is needed.
    `io.cardboardbox.flipboard`, or change `PRODUCT_BUNDLE_IDENTIFIER` in the project
    to one you own. No special capabilities are needed.
 3. **App record.** In App Store Connect › Apps › **+** › New App: platform
-   **tvOS**, the bundle ID above, a name, and an SKU. The API can't create this.
+   **tvOS**, the bundle ID above, the name **Clatterbox** (see [`store/`](store)),
+   and an SKU. The API can't create this.
 4. **App Store Connect API key** (for CI). In App Store Connect › Users and Access ›
    Integrations › App Store Connect API, create a key with the **Admin** role.
    Admin is required so automatic signing can create the cloud-managed

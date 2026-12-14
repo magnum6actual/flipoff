@@ -9,7 +9,7 @@
 		<string>_flipboard._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Flipboard looks for the Flipboard server on your Mac so every TV shows the same board.</string>
+	<string>Clatterbox looks for its server on your Mac so every TV shows the same board.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
