@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 // attributedBody builds a minimal typedstream blob like Messages writes.

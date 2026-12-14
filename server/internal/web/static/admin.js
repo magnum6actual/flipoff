@@ -506,7 +506,7 @@ function renderClients(clients) {
     const td = tr.insertCell();
     td.colSpan = 5;
     td.className = 'muted';
-    td.textContent = 'No displays connected yet. Open FlipOff on an Apple TV on this network.';
+    td.textContent = 'No displays connected yet. Open Clatterbox on an Apple TV on this network.';
     return;
   }
   for (const c of shown) {

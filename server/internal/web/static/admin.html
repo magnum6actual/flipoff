@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlipOff Server</title>
+  <title>Clatterbox Server</title>
   <link rel="stylesheet" href="/static/board.css">
   <link rel="stylesheet" href="/static/admin.css">
 </head>
 <body>
   <header class="top">
-    <div class="logo">FlipOff.</div>
+    <div class="logo">Clatterbox.</div>
     <div class="server-name" id="server-name"></div>
     <div class="spacer"></div>
     <span class="pill" id="conn">Connecting…</span>
@@ -63,7 +63,7 @@
       </div>
       <details id="ai-key-box">
         <summary>Anthropic API key</summary>
-        <p class="muted">flipoffd uses, in order: a key saved here, <code>ANTHROPIC_API_KEY</code>, or a sign-in from <code>ant auth login</code> run as the user flipoffd runs as. A saved key is stored in the server's data folder, readable only by that user, and never shown again.</p>
+        <p class="muted">flipboardd uses, in order: a key saved here, <code>ANTHROPIC_API_KEY</code>, or a sign-in from <code>ant auth login</code> run as the user flipboardd runs as. A saved key is stored in the server's data folder, readable only by that user, and never shown again.</p>
         <div class="controls">
           <input type="password" id="ai-key" placeholder="sk-ant-…" autocomplete="off" size="40">
           <button class="btn primary" id="ai-key-save">Save key</button>

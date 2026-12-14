@@ -6,10 +6,10 @@
 	<false/>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_flipoff._tcp</string>
+		<string>_flipboard._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>FlipOff looks for the FlipOff server on your Mac so every TV shows the same board.</string>
+	<string>Clatterbox looks for its server on your Mac so every TV shows the same board.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

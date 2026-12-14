@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/store"
+	"github.com/cardboardbox-io/flipboard/server/internal/store"
 )
 
 type fake struct {

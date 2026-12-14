@@ -11,7 +11,7 @@ type Timing struct {
 	Settle   int `json:"settle"` // flap "settle" wobble after the final character lands
 }
 
-// DefaultTiming reproduces the feel of the original FlipOff web app.
+// DefaultTiming reproduces the feel of the original FlipOff web app this project started from.
 var DefaultTiming = Timing{Stagger: 25, Tick: 70, MinSteps: 10, MaxSteps: 13, Settle: 450}
 
 // TileAnim is the scripted animation of a single tile.

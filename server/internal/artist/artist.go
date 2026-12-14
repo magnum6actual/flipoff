@@ -15,7 +15,7 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2"
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
-	"github.com/cardboardbox-io/flipoff/server/internal/board"
+	"github.com/cardboardbox-io/flipboard/server/internal/board"
 )
 
 // Model is the Claude model used to draw.
@@ -31,7 +31,7 @@ type Picture struct {
 type Artist struct {
 	// KeyFile holds an API key saved from the admin page. If it doesn't
 	// exist, the SDK's default credentials are used (ANTHROPIC_API_KEY, or a
-	// profile from `ant auth login` for the user flipoffd runs as).
+	// profile from `ant auth login` for the user flipboardd runs as).
 	KeyFile string
 	// Options are extra client options (tests point BaseURL at a fake server).
 	Options []option.RequestOption
@@ -172,7 +172,7 @@ func explain(err error) error {
 	if errors.As(err, &apiErr) {
 		switch apiErr.StatusCode {
 		case 401, 403:
-			return errors.New("the Anthropic API rejected the credentials: add an API key in the admin page, or run `ant auth login` as the user flipoffd runs as")
+			return errors.New("the Anthropic API rejected the credentials: add an API key in the admin page, or run `ant auth login` as the user flipboardd runs as")
 		case 429:
 			return errors.New("rate limited by the Anthropic API; try again in a minute")
 		case 529, 500, 502, 503:
@@ -181,7 +181,7 @@ func explain(err error) error {
 		return fmt.Errorf("Anthropic API error %d", apiErr.StatusCode)
 	}
 	if strings.Contains(err.Error(), "credentials") || strings.Contains(err.Error(), "API key") {
-		return errors.New("no Anthropic credentials: add an API key in the admin page, or run `ant auth login` as the user flipoffd runs as")
+		return errors.New("no Anthropic credentials: add an API key in the admin page, or run `ant auth login` as the user flipboardd runs as")
 	}
 	return err
 }

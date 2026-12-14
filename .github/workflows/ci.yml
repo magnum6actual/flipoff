@@ -20,8 +20,8 @@ jobs:
       - run: make mac
       - uses: actions/upload-artifact@v5
         with:
-          name: flipoffd-macos
-          path: server/bin/flipoffd-darwin-*
+          name: flipboardd-macos
+          path: server/bin/flipboardd-darwin-*
 
   tvos:
     runs-on: macos-15
@@ -34,13 +34,13 @@ jobs:
         run: swift test
       - name: Build tvOS app (simulator, unsigned)
         run: |
-          xcodebuild -project FlipOff.xcodeproj -target FlipOff \
+          xcodebuild -project Flipboard.xcodeproj -target Flipboard \
             -sdk appletvsimulator -configuration Debug \
             CODE_SIGNING_ALLOWED=NO build | tail -n 40
           test "${PIPESTATUS[0]}" -eq 0
       - name: Archive tvOS app (device, unsigned) to check the release build
         run: |
-          xcodebuild archive -project FlipOff.xcodeproj -scheme FlipOff -configuration Release \
+          xcodebuild archive -project Flipboard.xcodeproj -scheme Flipboard -configuration Release \
             -destination 'generic/platform=tvOS' -archivePath build/check.xcarchive \
             CODE_SIGNING_ALLOWED=NO | tail -n 40
           test "${PIPESTATUS[0]}" -eq 0

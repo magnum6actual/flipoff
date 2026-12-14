@@ -29,14 +29,14 @@ func parse(t *testing.T, pkt []byte) (dnsmessage.Header, []dnsmessage.Resource) 
 }
 
 func testResponder() *responder {
-	r := newRecords(Service{Instance: sanitizeInstance("FlipOff on mac.mini"), Port: 3547, TXT: []string{"id=abc", "proto=1"}, HostID: "abc"})
+	r := newRecords(Service{Instance: sanitizeInstance("Flipboard on mac.mini"), Port: 3547, TXT: []string{"id=abc", "proto=1"}, HostID: "abc"})
 	r.ips = func() []net.IP { return []net.IP{net.IPv4(192, 168, 1, 20)} }
 	return r
 }
 
 func TestBrowseAnswer(t *testing.T) {
 	r := testResponder()
-	pkt, unicast := r.answer(query(t, "_flipoff._tcp.local.", dnsmessage.TypePTR), &net.UDPAddr{Port: 5353})
+	pkt, unicast := r.answer(query(t, "_flipboard._tcp.local.", dnsmessage.TypePTR), &net.UDPAddr{Port: 5353})
 	if pkt == nil || unicast {
 		t.Fatal("expected multicast answer")
 	}
@@ -45,11 +45,11 @@ func TestBrowseAnswer(t *testing.T) {
 		t.Fatalf("header %+v answers %d", h, len(ans))
 	}
 	ptr := ans[0].Body.(*dnsmessage.PTRResource)
-	if ptr.PTR.String() != "FlipOff on mac-mini._flipoff._tcp.local." {
+	if ptr.PTR.String() != "Flipboard on mac-mini._flipboard._tcp.local." {
 		t.Fatalf("ptr %s", ptr.PTR)
 	}
 	srv := ans[1].Body.(*dnsmessage.SRVResource)
-	if srv.Port != 3547 || srv.Target.String() != "flipoff-abc.local." {
+	if srv.Port != 3547 || srv.Target.String() != "flipboard-abc.local." {
 		t.Fatalf("srv %+v", srv)
 	}
 	if ans[1].Header.Class != dnsmessage.ClassINET|cacheFlush {
@@ -65,7 +65,7 @@ func TestBrowseAnswer(t *testing.T) {
 
 func TestLegacyUnicastAndIgnore(t *testing.T) {
 	r := testResponder()
-	pkt, unicast := r.answer(query(t, "flipoff-abc.local.", dnsmessage.TypeA), &net.UDPAddr{Port: 49152})
+	pkt, unicast := r.answer(query(t, "flipboard-abc.local.", dnsmessage.TypeA), &net.UDPAddr{Port: 49152})
 	if !unicast {
 		t.Fatal("expected unicast")
 	}
