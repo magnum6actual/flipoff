@@ -1,0 +1,49 @@
+name: Screenshots
+
+# Retakes the App Store screenshots (tvOS simulator) and the web board's
+# screenshot.png. Results are uploaded as the "screenshots" artifact; copy
+# them into the repo to update the listing.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/screenshots.yml
+      - apple-tv/scripts/screenshots.sh
+
+jobs:
+  tvos:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: server/go.mod
+      - name: Take the Apple TV screenshots
+        run: apple-tv/scripts/screenshots.sh "$RUNNER_TEMP/shots/tvos"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screenshots-tvos
+          path: ${{ runner.temp }}/shots/tvos
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the web board screenshot
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          mkdir -p "$RUNNER_TEMP/shots/web"
+          google-chrome --headless=new --no-sandbox --hide-scrollbars \
+            --window-size=1278,1010 --force-device-scale-factor=2 \
+            --virtual-time-budget=10000 \
+            --screenshot="$RUNNER_TEMP/shots/web/screenshot.png" \
+            http://127.0.0.1:8000/index.html
+          ls -l "$RUNNER_TEMP/shots/web"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: screenshots-web
+          path: ${{ runner.temp }}/shots/web

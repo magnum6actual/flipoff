@@ -79,7 +79,7 @@ type Data struct {
 // DefaultSettings mirror the original web app.
 func DefaultSettings() Settings {
 	return Settings{
-		Name:           "Flipboard",
+		Name:           "Clatterbox",
 		Cols:           22,
 		Rows:           5,
 		DefaultHold:    6,
@@ -121,7 +121,7 @@ var colorRE = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
 func (s *Settings) Validate() error {
 	s.Name = strings.TrimSpace(s.Name)
 	if s.Name == "" {
-		s.Name = "Flipboard"
+		s.Name = "Clatterbox"
 	}
 	if len(s.Name) > 63 {
 		return errors.New("name must be at most 63 characters")

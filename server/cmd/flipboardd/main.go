@@ -148,7 +148,7 @@ func serve(args []string) error {
 	}
 	h := hub.New(info)
 	adminURL := fmt.Sprintf("%s:%d", primaryIP(), f.port)
-	eng := engine.New(st, h.Broadcast, "FLIPBOARD\n\nADD MESSAGES AT\n"+adminURL)
+	eng := engine.New(st, h.Broadcast, "CLATTERBOX\n\nADD MESSAGES AT\n"+adminURL)
 	h.Engine = eng
 
 	// Bonjour: restart the advertisement whenever the server is renamed.

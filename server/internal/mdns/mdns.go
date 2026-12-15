@@ -50,7 +50,7 @@ func Advertise(ctx context.Context, svc Service) error {
 func sanitizeInstance(s string) string {
 	s = strings.ReplaceAll(strings.TrimSpace(s), ".", "-")
 	if s == "" {
-		s = "Flipboard"
+		s = "Clatterbox"
 	}
 	if len(s) > 63 {
 		s = s[:63]

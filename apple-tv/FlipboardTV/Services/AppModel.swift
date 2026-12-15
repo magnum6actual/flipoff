@@ -77,6 +77,12 @@ final class AppModel {
     func start() {
         guard !started else { return }
         started = true
+        #if DEBUG
+        // Used by scripts/screenshots.sh to open a screen without a remote.
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-uiShowInfo") { showInfo = true }
+        if args.contains("-uiShowPicker") { autoPickerShown = true; showPicker = true }
+        #endif
         browser.start()
         if let address = manualAddress {
             connect(address: address)
