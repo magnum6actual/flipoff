@@ -15,7 +15,7 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2"
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/clatterbox/server/internal/board"
 )
 
 // Model is the Claude model used to draw.

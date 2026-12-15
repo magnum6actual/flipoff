@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/board"
-	"github.com/cardboardbox-io/flipboard/server/internal/store"
+	"github.com/cardboardbox-io/clatterbox/server/internal/board"
+	"github.com/cardboardbox-io/clatterbox/server/internal/store"
 )
 
 // Lead is how far in the future a transition is scheduled, so that every

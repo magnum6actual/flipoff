@@ -25,16 +25,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/artist"
-	"github.com/cardboardbox-io/flipboard/server/internal/board"
-	"github.com/cardboardbox-io/flipboard/server/internal/engine"
-	"github.com/cardboardbox-io/flipboard/server/internal/feeds"
-	"github.com/cardboardbox-io/flipboard/server/internal/hub"
-	"github.com/cardboardbox-io/flipboard/server/internal/imessage"
-	"github.com/cardboardbox-io/flipboard/server/internal/mdns"
-	"github.com/cardboardbox-io/flipboard/server/internal/service"
-	"github.com/cardboardbox-io/flipboard/server/internal/store"
-	"github.com/cardboardbox-io/flipboard/server/internal/web"
+	"github.com/cardboardbox-io/clatterbox/server/internal/artist"
+	"github.com/cardboardbox-io/clatterbox/server/internal/board"
+	"github.com/cardboardbox-io/clatterbox/server/internal/engine"
+	"github.com/cardboardbox-io/clatterbox/server/internal/feeds"
+	"github.com/cardboardbox-io/clatterbox/server/internal/hub"
+	"github.com/cardboardbox-io/clatterbox/server/internal/imessage"
+	"github.com/cardboardbox-io/clatterbox/server/internal/mdns"
+	"github.com/cardboardbox-io/clatterbox/server/internal/service"
+	"github.com/cardboardbox-io/clatterbox/server/internal/store"
+	"github.com/cardboardbox-io/clatterbox/server/internal/web"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

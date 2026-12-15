@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/board"
+	"github.com/cardboardbox-io/clatterbox/server/internal/board"
 )
 
 // Settings are the board-wide options editable from the admin page.

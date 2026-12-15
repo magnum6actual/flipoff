@@ -22,7 +22,7 @@ import (
 
 	_ "modernc.org/sqlite" // pure Go SQLite, no cgo
 
-	"github.com/cardboardbox-io/flipboard/server/internal/store"
+	"github.com/cardboardbox-io/clatterbox/server/internal/store"
 )
 
 // Message is an accepted incoming text.

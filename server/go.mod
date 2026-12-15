@@ -1,4 +1,4 @@
-module github.com/cardboardbox-io/flipboard/server
+module github.com/cardboardbox-io/clatterbox/server
 
 go 1.25.0
 

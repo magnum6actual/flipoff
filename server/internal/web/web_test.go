@@ -15,11 +15,11 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 	"github.com/coder/websocket"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/artist"
-	"github.com/cardboardbox-io/flipboard/server/internal/engine"
-	"github.com/cardboardbox-io/flipboard/server/internal/feeds"
-	"github.com/cardboardbox-io/flipboard/server/internal/hub"
-	"github.com/cardboardbox-io/flipboard/server/internal/store"
+	"github.com/cardboardbox-io/clatterbox/server/internal/artist"
+	"github.com/cardboardbox-io/clatterbox/server/internal/engine"
+	"github.com/cardboardbox-io/clatterbox/server/internal/feeds"
+	"github.com/cardboardbox-io/clatterbox/server/internal/hub"
+	"github.com/cardboardbox-io/clatterbox/server/internal/store"
 )
 
 func newServer(t *testing.T, password string) (*httptest.Server, *engine.Engine) {

@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/cardboardbox-io/flipboard/server/internal/store"
+	"github.com/cardboardbox-io/clatterbox/server/internal/store"
 )
 
 // Names of the feeds a playlist message can show.
