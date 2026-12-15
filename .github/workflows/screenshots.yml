@@ -1,8 +1,9 @@
 name: Screenshots
 
 # Retakes the App Store screenshots (tvOS simulator) and the web board's
-# screenshot.png. Results are uploaded as the "screenshots" artifact; copy
-# them into the repo to update the listing.
+# screenshot.png, then commits them to the branch it ran on:
+#   apple-tv/store/en-US/screenshots/   (3840x2160, plus 1080p/ copies)
+#   screenshot.png                      (web board, repo root)
 
 on:
   workflow_dispatch:
@@ -47,3 +48,33 @@ jobs:
         with:
           name: screenshots-web
           path: ${{ runner.temp }}/shots/web
+
+  commit:
+    needs: [tvos, web]
+    if: ${{ !cancelled() && github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: ${{ runner.temp }}/shots
+      - name: Commit the screenshots to this branch
+        run: |
+          shots="$RUNNER_TEMP/shots"
+          ls -R "$shots" || true
+          if [ -f "$shots/screenshots-web/screenshot.png" ]; then
+            cp "$shots/screenshots-web/screenshot.png" screenshot.png
+          fi
+          if ls "$shots"/screenshots-tvos/*.png >/dev/null 2>&1; then
+            rm -rf apple-tv/store/en-US/screenshots
+            mkdir -p apple-tv/store/en-US/screenshots
+            cp -R "$shots"/screenshots-tvos/. apple-tv/store/en-US/screenshots/
+          fi
+          mkdir -p apple-tv/store/en-US/screenshots
+          git add -A screenshot.png apple-tv/store/en-US/screenshots
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Retake screenshots"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
